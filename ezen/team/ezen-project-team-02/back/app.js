@@ -1,0 +1,62 @@
+const express = require('express');
+const cors = require('cors');
+const app = express();
+const cserver = require('http').createServer(app); // http 서버 생성
+
+const cio = require('socket.io')(cserver, {
+    cors: {
+        origin: 'http://localhost:8080',
+        credentials: true,
+    },
+    allowEIO3: true,
+    pingTimeout: 5000,
+}); // socket.io 서버 생성
+
+app.use(cors({      // cors 설정을 해줘야 front 서버와 통신 가능
+    origin: 'http://localhost:8080',
+    credentials: true,
+}));
+
+cio.on('connection', function(socket) {
+    socket.on('chat', function(data){
+        const msg = {
+            chatroom_no : data.chatroom_no,
+            chat_content : data.chat_content,
+            user_no : data.user_no,
+        }
+        socket.broadcast.emit('chat', msg);
+    });
+});
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+
+const fodRouter = require('./routes/food');
+const resRouter = require('./routes/reservation');
+const authRouter = require('./routes/auth');
+const boardRouter = require('./routes/board');
+const adminRouter = require('./routes/admin');
+const mypageRouter = require('./routes/mypage');
+const chatRouter = require('./routes/chat');
+const lostRouter = require('./routes/lost');
+const anonRouter = require('./routes/anon');
+
+app.use('/mypage', mypageRouter);
+app.use('/board', boardRouter);
+app.use('/auth', authRouter);
+app.use('/reservation', resRouter);
+app.use('/food', fodRouter);
+app.use('/admin', adminRouter);
+app.use('/chat', chatRouter);
+app.use('/lost', lostRouter);
+app.use('/anon', anonRouter);
+
+
+app.listen(3000, function() {
+    console.log('Server Running at http://localhost:3000');
+});
+
+cserver.listen(3001, function() {
+    console.log('Socket IO Server Running at http://localhost:3001');
+})
