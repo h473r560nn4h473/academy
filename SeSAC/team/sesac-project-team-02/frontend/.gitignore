@@ -1,0 +1,22 @@
+node_modules/
+dist/
+build/
+coverage/
+.vite/
+*.log
+npm-debug.log*
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+dist-ssr/
+*.local
+
+# AI 에이전트 작업 산출물 (CLAUDE.md 파이프라인)
+_workspace*/
+.claude/settings.local.json
+.claude/worktrees/
+CLAUDE.local.md
