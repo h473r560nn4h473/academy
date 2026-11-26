@@ -1,0 +1,37 @@
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+*.tfplan
+
+.idea/
+.vscode/
+.DS_Store
+
+# AI 에이전트 작업 산출물 (Claude Code)
+_workspace*/
+.claude/settings.local.json
+.claude/worktrees/
+CLAUDE.local.md
+
+# state 버킷 이름(계정 ID 끝 4자리). backend.hcl.example만 커밋
+backend.hcl
+
+# Cognito 가입 확인 Lambda zip (terraform이 만든다)
+modules/cognito/.build/
+modules/cost-report/.build/
+modules/dlq-alert/.build/
+modules/workflow-dispatch/.build/
+__pycache__/
+scripts/seed/backfill-*.sql
